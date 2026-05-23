@@ -1,0 +1,4 @@
+gmon.out
+*.gch
+*.exe
+*.o
