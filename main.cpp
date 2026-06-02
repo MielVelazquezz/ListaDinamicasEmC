@@ -6,8 +6,8 @@
 #include "TADPilha.h"
 #include "TADFila.h"
 #include "TADListaCircular.h"
-//#include "TADFilaPrioridade.h"
-//#include "TADFilaPrioridadeDupla.h"
+#include "TADFilaPrioridade.h"
+#include "TADFilaPrioridadeDupla.h"
 //#include "TADListaCircularPrioridadeDupla.h"
 //#include "TADFilaDescritor.h"
 //#include "TADListaDuplaOrdenadaDescritor.h"
@@ -24,8 +24,8 @@ int main(){
 	TpPilha P;
 	TpFila F;
 	TpListaCircular LC;
-	//TpFilaPrioridade FP;
-	//TpFilaPrioridadeDupla FPD;
+	TpFilaPrioridade FP;
+	TpFilaPrioridadeDupla FPD;
 	//TpListaCircularPrioridadeDupla LCPD;
 	//TpFilaDescritor FD;
 	//TpListaDuplaOrdenadaDescritor LDOD;
@@ -37,8 +37,8 @@ int main(){
 	InicializarPilha(P);
 	InicializarFila(F);
 	InicializarListaCircular(LC);
-	//InicializarFilaPrioridade(FP);
-	//InicializarFilaPrioridadeDupla(FPD);
+	InicializarFilaPrioridade(FP);
+	InicializarFilaPrioridadeDupla(FPD);
 	//InicializarListaCircularPrioridadeDupla(LCPD);
 	//InicializarFilaDescritor(FD);
 	//IncializarListaDuplaOrdenadaDescritor(LDOD);
@@ -51,10 +51,10 @@ int main(){
 		printf("\n======= LISTAS DINAMICAS =======");
 		
 		// --- PAGINA 1 ---
-		printf("\n1 - Pilha Encadeada");
-		printf("\n2 - Fila Encadeada Simples");
-		printf("\n3 - Lista Circular Simples");
-		printf("\n4 - Fila com Prioridades Simples (Alfabetica)");
+		printf("\n1 - Pilha Encadeada"); // ok
+		printf("\n2 - Fila Encadeada Simples"); // ok
+		printf("\n3 - Lista Circular Simples"); //ok
+		printf("\n4 - Fila com Prioridades Simples"); //ok
 		
 		// --- PAGINA 2 ---
 		printf("\n5 - Fila com Prioridades Duplamente Encadeada (Numerica)");
@@ -226,18 +226,71 @@ int main(){
 				} while(opSub != 0);
 				break;
 
-			case 4: // Fila com Prioridades Simples (Alfabética)
-				printf("\nFila com Prioridades Simples ainda nao implementada.");
-				getch();
-				/*
-				char pChar;
-				printf("\nPrioridade (Ex: A, B, C): ");
-				scanf(" %c", &pChar);
-				InserirFilaPrioridade(FP, x, pChar);
-				RetirarFilaPrioridade(FP);
-				ExibirFilaPrioridade(FP);
-				*/
-				break;
+			case 4: // ==================== FILA COM PRIORIDADE SIMPLES ====================
+			    do{
+			        clrscr();
+			        printf("\n===== FILA COM PRIORIDADES SIMPLES =====");
+			        printf("\n1 - Inserir");
+			        printf("\n2 - Retirar");
+			        printf("\n3 - Acessar Primeiro Elemento");
+			        printf("\n4 - Acessar Ultimo Elemento");
+			        printf("\n5 - Exibir Fila");
+			        printf("\n0 - Voltar");
+			
+			        printf("\nOpcao: ");
+			        scanf("%d", &opSub);
+			
+			        switch(opSub){
+			
+			            case 1:
+			                printf("\nElemento: ");
+			                scanf(" %c", &x);
+			
+			                printf("\nPrioridade: ");
+			                scanf("%d", &prioridade);
+			
+			                InsereFP(FP, x, prioridade);
+			
+			                printf("\nElemento inserido!");
+			                getch();
+			                break;
+			
+			            case 2:
+			                if(VaziaFP(FP))
+			                    printf("\nFila com Prioridade Vazia!");
+			                else{
+			                    x = RetirarFP(FP);
+			                    printf("\nRetirado: %c", x);
+			                }
+			                getch();
+			                break;
+			
+			            case 3:
+			                if(VaziaFP(FP))
+			                    printf("\nFila com Prioridade Vazia!");
+			                else
+			                    printf("\nPrimeiro Elemento: %c", ElemIFP(FP));
+			
+			                getch();
+			                break;
+			
+			            case 4:
+			                if(VaziaFP(FP))
+			                    printf("\nFila com Prioridade Vazia!");
+			                else
+			                    printf("\nUltimo Elemento: %c", ElemFFP(FP));
+			
+			                getch();
+			                break;
+			
+			            case 5:
+			                ExibirFP(FP);
+			                getch();
+			                break;
+			        }
+			
+			    }while(opSub != 0);
+			    break;
 
 			//====================================
 			// PAGINA 2

@@ -33,9 +33,9 @@ char RetirarFila(TpFila &F){
 	TpNoF *aux = F.inicio;
 	char elem = F.inicio->info;
 	
-	if (F.inicio == NULL) F.fim = NULL;
-	
 	F.inicio=F.inicio->prox;
+	if (F.inicio == NULL) F.fim = NULL;
+
 	delete aux;
 	return elem;
 }
@@ -57,10 +57,10 @@ void ExibirFila(TpFila F){
 	else {
 		printf("\nElementos da Fila: ");
 		while(aux != NULL) {
-			printf("[%c] ", aux->info);
+			printf("[%c]-> ", aux->info);
 			aux = aux->prox;
 		}
-		printf("\n");
+		printf("NULL \n");
 	}
 }
 
